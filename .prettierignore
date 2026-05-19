@@ -1,0 +1,10 @@
+.agent/
+.claude/
+.codex/
+.gemini/
+.github/
+.opencode/
+**/node_modules/
+**/dist/
+faas/static/
+openspec/changes/archive/

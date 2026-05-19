@@ -1,0 +1,24 @@
+{
+  "name": "blazar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "ui",
+    "faas"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @blazar/ui run dev",
+    "build": "npm run build:ui && npm run build:faas",
+    "build:ui": "npm --workspace @blazar/ui run build",
+    "build:faas": "node scripts/copy-ui-dist.mjs",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --test faas/test/*.test.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.27.0",
+    "eslint": "^9.27.0",
+    "prettier": "^3.5.3"
+  }
+}

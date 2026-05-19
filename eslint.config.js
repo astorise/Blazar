@@ -23,6 +23,7 @@ export default [
       sourceType: "module",
       globals: {
         AbortSignal: "readonly",
+        AbortController: "readonly",
         Blob: "readonly",
         Buffer: "readonly",
         clearTimeout: "readonly",

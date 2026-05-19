@@ -6,7 +6,8 @@ import test from "node:test";
 import {
   cacheHeaders,
   createBlazarServer,
-  injectSessionReplay
+  injectSessionReplay,
+  triggerInferenceWarmup
 } from "../src/server.js";
 
 test("injects session replay when enabled by request header", () => {
@@ -53,5 +54,22 @@ test("serves embedded index from local static root", async () => {
     assert.match(body, /Blazar/);
   } finally {
     await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test("triggers inference warmup without blocking the response path", async () => {
+  let called = false;
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    called = url === "http://inference.test/api/warmup";
+    return new Response("ok");
+  };
+
+  try {
+    triggerInferenceWarmup("http://inference.test/api/warmup");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(called, true);
+  } finally {
+    globalThis.fetch = originalFetch;
   }
 });

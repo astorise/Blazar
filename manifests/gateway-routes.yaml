@@ -1,0 +1,27 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: blazar
+  labels:
+    app.kubernetes.io/name: blazar
+spec:
+  parentRefs:
+    - name: blazar-gateway
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/chat
+        - path:
+            type: PathPrefix
+            value: /api/warmup
+      backendRefs:
+        - name: blazar-inference
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: blazar
+          port: 80

@@ -47,6 +47,8 @@ export function createBlazarServer(options = {}) {
 }
 
 export async function serveIndex({ request, response, root }) {
+  triggerInferenceWarmup();
+
   const filePath = join(root, "index.html");
   const original = await readFile(filePath, "utf8");
   const html = injectSessionReplay(original, request.headers);
@@ -130,6 +132,17 @@ export function cacheHeaders({ etag, kind }) {
   return {
     "Cache-Control": "public, max-age=31536000, immutable"
   };
+}
+
+export function triggerInferenceWarmup(warmupUrl = process.env.INFERENCE_WARMUP_URL) {
+  if (!warmupUrl) {
+    return;
+  }
+
+  fetch(warmupUrl, {
+    method: "GET",
+    signal: AbortSignal.timeout(1_000)
+  }).catch(() => {});
 }
 
 function resolveAssetPath(root, pathname) {

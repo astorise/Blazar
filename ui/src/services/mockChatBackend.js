@@ -13,6 +13,11 @@ export function installMockChatBackend({ latencyMs = 120 } = {}) {
     const method = init.method ?? "GET";
 
     if (url === "/api/chat" && method.toUpperCase() === "POST") {
+      const payload = JSON.parse(init.body ?? "{}");
+      if (!payload.prompt || !payload.sessionId) {
+        return Response.json({ error: "invalid_payload" }, { status: 400 });
+      }
+
       return createMockResponse(init.signal, latencyMs);
     }
 

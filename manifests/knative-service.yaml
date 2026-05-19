@@ -16,6 +16,8 @@ spec:
           ports:
             - containerPort: 8080
           env:
+            - name: INFERENCE_WARMUP_URL
+              value: http://blazar-inference.default.svc.cluster.local/api/warmup
             - name: SESSION_REPLAY_ENABLED
               value: "false"
             - name: SESSION_REPLAY_SRC

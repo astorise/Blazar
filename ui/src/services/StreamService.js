@@ -2,6 +2,7 @@ export class StreamService {
   constructor({ endpoint = "/api/chat" } = {}) {
     this.endpoint = endpoint;
     this.abortController = null;
+    this.sessionId = getSessionId();
   }
 
   async fetchChatStream(prompt, onChunk, onComplete, onError) {
@@ -14,7 +15,7 @@ export class StreamService {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ prompt }),
+        body: JSON.stringify({ prompt, sessionId: this.sessionId }),
         signal: this.abortController.signal
       });
 
@@ -39,6 +40,18 @@ export class StreamService {
   cancel() {
     this.abortController?.abort();
   }
+}
+
+function getSessionId() {
+  const key = "blazar.sessionId";
+  const existing = window.localStorage.getItem(key);
+  if (existing) {
+    return existing;
+  }
+
+  const next = window.crypto?.randomUUID?.() ?? `session-${Date.now()}`;
+  window.localStorage.setItem(key, next);
+  return next;
 }
 
 export async function readUtf8Stream(response, onChunk, signal) {

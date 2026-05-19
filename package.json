@@ -5,7 +5,8 @@
   "type": "module",
   "workspaces": [
     "ui",
-    "faas"
+    "faas",
+    "faas-inference"
   ],
   "scripts": {
     "dev": "npm --workspace @blazar/ui run dev",
@@ -14,7 +15,7 @@
     "build:faas": "node scripts/copy-ui-dist.mjs",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "test": "node --test faas/test/*.test.js"
+    "test": "node --test faas/test/*.test.js faas-inference/test/*.test.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.27.0",

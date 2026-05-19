@@ -2,34 +2,34 @@
 
 ## Phase 1: Scaffolding & Setup
 
-- [x] Créer le dépôt GitHub `blazar` avec la licence MIT.
-- [x] Initialiser la structure des répertoires (`/specs`, `/ui`, `/faas`, `/manifests`).
-- [x] Commit le _change_ OpenSpec initial `blazar-faas-frontend-mvp`.
-- [x] Configurer les linters et formateurs (Prettier/ESLint) pour le projet.
+- [x] Create the GitHub repository `blazar` with the MIT license.
+- [x] Initialize the directory structure (`/specs`, `/ui`, `/faas`, `/manifests`).
+- [x] Commit the initial OpenSpec change `blazar-faas-frontend-mvp`.
+- [x] Configure project linters and formatters (Prettier/ESLint).
 
 ## Phase 2: UI Development (`/ui`)
 
-- [x] Initialiser le projet web avec un bundler (Vite ou ESBuild).
-- [x] Configurer TailwindCSS en mode JIT.
-- [x] Implémenter le layout de base du chat (HTML/CSS).
-- [x] Intégrer GSAP avec un import strict (`gsap-core` uniquement) pour les animations d'UI.
-- [x] Développer le service de gestion des `ReadableStream` (Vanilla JS) pour l'effet machine à écrire.
-- [x] Préparer le fichier `index.html` avec le marqueur d'injection `<!-- INJECT_SESSION_REPLAY -->`.
+- [x] Initialize the web project with a bundler (Vite or ESBuild).
+- [x] Configure TailwindCSS in JIT mode.
+- [x] Implement the base chat layout (HTML/CSS).
+- [x] Integrate GSAP with a strict import (`gsap-core` only) for UI animations.
+- [x] Develop the `ReadableStream` management service in Vanilla JS for the typewriter effect.
+- [x] Prepare `index.html` with the injection marker `<!-- INJECT_SESSION_REPLAY -->`.
 
 ## Phase 3: FaaS Middleware (`/faas`)
 
-- [x] Initialiser le projet FaaS selon le runtime cible (Node.js, Rust ou Go).
-- [x] Coder le handler pour intercepter la route `/` et lire `index.html` depuis le système de fichiers local.
-- [x] Implémenter la logique de remplacement de chaîne pour l'injection du Session Replay.
-- [x] Coder la logique de distribution des autres assets statiques avec les en-têtes `Cache-Control` appropriés.
+- [x] Initialize the FaaS project for the target runtime (Node.js, Rust, or Go).
+- [x] Implement the handler that intercepts `/` and reads `index.html` from the local filesystem.
+- [x] Implement string replacement logic for Session Replay injection.
+- [x] Implement static asset delivery with the appropriate `Cache-Control` headers.
 
 ## Phase 4: Integration & Build
 
-- [x] Créer le script de build unifié (qui build l'UI puis copie les assets dans le dossier de la FaaS).
-- [x] Rédiger le Dockerfile (ou équivalent) pour packager la FaaS avec les statics embarqués.
+- [x] Create the unified build script that builds the UI and copies assets into the FaaS directory.
+- [x] Write the Dockerfile, or equivalent packaging artifact, for the FaaS with embedded statics.
 
 ## Phase 5: Deployment (`/manifests`)
 
-- [x] Rédiger les manifests de déploiement.
-- [x] Tester le déploiement sur l'environnement de staging.
-- [x] Valider le cold-start et le bon fonctionnement de l'injection dynamique.
+- [x] Write the deployment manifests.
+- [x] Test deployment in the staging environment.
+- [x] Validate cold start behavior and dynamic injection.

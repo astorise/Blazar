@@ -2,16 +2,28 @@
 
 ## Context
 
-L'architecture de distribution FaaS de Blazar a été validée. L'interface doit maintenant être capable de communiquer avec l'essaim d'agents Pulsar via l'hôte Tachyon-Mesh. La particularité du Graph RAG et des LLMs nécessite de ne pas attendre la réponse complète avant l'affichage, sous peine de dégrader sévèrement l'expérience de support utilisateur.
+Blazar's FaaS delivery architecture has been validated. The interface now needs
+to communicate with the Pulsar agent swarm through the Tachyon-Mesh host. Graph
+RAG and LLM workloads require displaying responses before the complete answer is
+available; waiting for the full response would severely degrade the support user
+experience.
 
 ## Proposed Solution
 
-Implémenter le moteur de streaming Vanilla JS exploitant l'API `fetch` et `ReadableStream`. Ce moteur traitera les chunks de texte UTF-8 à la volée pour générer un effet "machine à écrire" fluide.
+Implement the Vanilla JS streaming engine using the `fetch` API and
+`ReadableStream`. This engine will process UTF-8 text chunks incrementally to
+produce a smooth typewriter effect.
 
-En parallèle, ce change mettra en place le layout de base du chat en TailwindCSS (JIT) et initialisera l'intégration GSAP pour gérer le défilement automatique (auto-scroll) intelligent lors de la réception continue de données.
+In parallel, this change introduces the base chat layout in TailwindCSS JIT and
+initializes GSAP integration for intelligent auto-scroll while data is received
+continuously.
 
 ### Key Benefits
 
-- **Temps de première interactivité (TTFI) minimal :** L'utilisateur commence à lire la réponse dès les premières millisecondes de l'inférence.
-- **Frugalité :** Utilisation stricte de l'API web native `TextDecoder` et `ReadableStream`, sans recourir à des librairies externes lourdes (comme RxJS).
-- **UX Fluide :** GSAP interviendra pour lisser l'auto-scroll afin que la lecture ne soit pas saccadée par l'injection de nouveaux nœuds DOM.
+- **Minimal Time to First Interaction (TTFI):** Users start reading the answer
+  within the first milliseconds of inference.
+- **Frugality:** The implementation relies strictly on native web APIs such as
+  `TextDecoder` and `ReadableStream`, without pulling in heavier external
+  libraries such as RxJS.
+- **Smooth UX:** GSAP smooths auto-scroll so reading is not disrupted by
+  continuous DOM updates.

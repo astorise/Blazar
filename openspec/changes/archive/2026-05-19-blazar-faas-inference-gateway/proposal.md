@@ -2,19 +2,32 @@
 
 ## Context
 
-Pour interagir avec le moteur Graph RAG (Tachyon / Pulsar), l'interface web Blazar a besoin d'une API de type Backend-For-Frontend (BFF). Initialement envisagée comme une extension de la FaaS de distribution (qui sert les statiques), cette approche monolithique risque de créer des goulots d'étranglement et de lier le cycle de vie de l'UI à celui de l'intégration backend. De plus, la logique réseau vers Tachyon-Mesh implique un _cold start_ potentiellement pénalisant lors de la première question de l'utilisateur.
+To interact with the Graph RAG engine (Tachyon / Pulsar), the Blazar web
+interface needs a Backend-for-Frontend (BFF) API. This was initially considered
+as an extension of the Delivery FaaS that serves static assets, but that
+monolithic approach risks introducing bottlenecks and tying the UI lifecycle to
+backend integration concerns. In addition, network logic toward Tachyon-Mesh can
+introduce a cold start penalty on the user's first question.
 
 ## Proposed Solution
 
-Découpler l'architecture en deux fonctions Serverless distinctes :
+Decouple the architecture into two distinct serverless functions:
 
-1. **FaaS Delivery (UI) :** Sert le Vanilla JS/HTML.
-2. **FaaS Inference (BFF) :** Gère exclusivement la route `/api/chat`, la connexion sécurisée vers Tachyon-Mesh, et le formatage du flux.
+1. **FaaS Delivery (UI):** Serves the Vanilla JS/HTML frontend.
+2. **FaaS Inference (BFF):** Owns `/api/chat`, the secure connection to
+   Tachyon-Mesh, and stream formatting.
 
-Afin de garantir une latence nulle, la FaaS Delivery déclenchera une requête asynchrone de **préheating (warm-up)** vers la FaaS Inference à chaque fois qu'un utilisateur chargera la page d'accueil.
+To ensure low perceived latency, the Delivery FaaS will trigger an asynchronous
+preheating warmup request to the Inference FaaS whenever a user loads the home
+page.
 
 ### Key Benefits
 
-- **Zero Cold-Start Perçu :** L'instance de la FaaS d'inférence est réveillée ("chaude") pendant que l'utilisateur charge l'UI et rédige son premier message.
-- **Séparation des Préoccupations (SoC) :** Le code de distribution statique n'est pas alourdi par les dépendances réseaux (gRPC/HTTP clients) nécessaires pour communiquer avec Tachyon.
-- **Scalabilité Indépendante :** La distribution statique (haut volume, très courte durée) scale différemment de la passerelle d'inférence (volume modéré, connexions longues via streaming).
+- **Zero Perceived Cold Start:** The inference FaaS instance is woken while the
+  user loads the UI and writes the first message.
+- **Separation of Concerns (SoC):** Static delivery code is not burdened with
+  network dependencies, such as gRPC/HTTP clients, required to communicate with
+  Tachyon.
+- **Independent Scalability:** Static delivery, which is high-volume and
+  short-lived, scales differently from the inference gateway, which has moderate
+  volume and long streaming connections.

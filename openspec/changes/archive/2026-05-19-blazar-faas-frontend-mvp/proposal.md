@@ -2,17 +2,30 @@
 
 ## Context
 
-Dans le cadre du développement de notre chatbot de support basé sur une architecture Graph RAG (écosystème Tachyon / Pulsar / Nebula), nous avons besoin d'une interface utilisateur ultra-réactive. Les solutions traditionnelles (SPA lourdes, hébergement CDN classique) introduisent de la latence, complexifient l'injection dynamique de dépendances (comme le session replay) et créent un décalage potentiel entre la logique de distribution et le cycle de vie du frontend.
+As part of the development of our Graph RAG support chatbot, within the
+Tachyon / Pulsar / Nebula ecosystem, we need an ultra-responsive user interface.
+Traditional solutions, such as heavy SPAs or classic CDN hosting, add latency,
+make dynamic dependency injection more complex, and can create drift between
+frontend delivery logic and the frontend lifecycle.
 
 ## Proposed Solution
 
-Créer le projet **Blazar**, un frontend "zéro-bloat" (Vanilla JS, Tailwind JIT, GSAP tree-shaken) conçu spécifiquement pour consommer les flux (streams) du backend LLM.
+Create **Blazar**, a zero-bloat frontend built with Vanilla JS, Tailwind JIT,
+and tree-shaken GSAP, designed specifically to consume streamed LLM backend
+responses.
 
-Ce frontend ne sera pas distribué classiquement. Il sera compilé puis **embarqué statiquement au sein d'une Function-as-a-Service (FaaS)**.
+This frontend will not be distributed through a classic static hosting path. It
+will be compiled and then statically embedded inside a Function-as-a-Service
+(FaaS).
 
 ### Key Benefits
 
-- **Cold Starts & Latence:** L'embarquement au sein de la FaaS annule les latences d'E/S réseau vers des volumes de stockage externes.
-- **Injection Dynamique:** La FaaS agit comme un middleware intelligent, capable d'analyser la requête entrante et d'injecter dynamiquement des modules ES6 (ex: SDK de Session Replay) dans le HTML avant de le servir.
-- **Immuabilité:** Chaque déploiement de la FaaS contient l'exacte version correspondante de l'UI, garantissant des rollbacks fiables et instantanés.
-- **Gestion du Cache:** Contrôle granulaire et programmatique des en-têtes `Cache-Control` directement depuis le code de la FaaS.
+- **Cold Starts & Latency:** Embedding the UI inside the FaaS removes network
+  I/O latency to external storage volumes.
+- **Dynamic Injection:** The FaaS acts as an intelligent middleware layer that
+  can inspect incoming requests and dynamically inject ES modules, such as a
+  Session Replay SDK, into the HTML before serving it.
+- **Immutability:** Each FaaS deployment contains the exact matching UI version,
+  making rollbacks reliable and immediate.
+- **Cache Management:** `Cache-Control` headers are managed granularly and
+  programmatically from the FaaS code.
